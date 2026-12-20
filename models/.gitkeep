@@ -1,0 +1,5 @@
+Put the AdamCodd/vit-base-nsfw-detector model files here, e.g.:
+models/AdamCodd--vit-base-nsfw-detector/config.json
+models/AdamCodd--vit-base-nsfw-detector/preprocessor_config.json
+models/AdamCodd--vit-base-nsfw-detector/onnx/model.onnx
+Downloading these is a public/anonymous file fetch, not an account action.
