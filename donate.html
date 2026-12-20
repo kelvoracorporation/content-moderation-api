@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support the Project | Content Moderation API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --success: #10b981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover { color: var(--text-primary); }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 24px;
+        }
+
+        .donate-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .donate-header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .donate-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        /* Donation Card */
+        .donate-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: left;
+        }
+
+        .crypto-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .crypto-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #627eea, #8bacff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .crypto-icon svg { width: 24px; height: 24px; fill: white; }
+
+        .crypto-info h3 { font-size: 18px; font-weight: 600; }
+        .crypto-info span { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* QR Code Section */
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .qr-section img {
+            width: 180px;
+            height: 180px;
+            display: block;
+        }
+
+        .qr-label {
+            color: #000;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Address Box */
+        .address-box {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .address-text {
+            flex: 1;
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 14px;
+            color: var(--text-primary);
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: var(--border);
+            border-color: var(--text-muted);
+        }
+
+        .copy-btn.copied {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .warning-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .warning-text strong { color: var(--text-secondary); }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer a:hover { color: var(--text-primary); }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .donate-header h1 { font-size: 28px; }
+            .address-box { flex-direction: column; align-items: stretch; }
+            .copy-btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Home
+            </a>
+            <a href="https://github.com/kelvoracorporation/content-moderation-api" target="_blank" class="nav-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub Repository
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="donate-container">
+            <div class="donate-header">
+                <h1>Support Open Source Development</h1>
+                <p>
+                    This Content Moderation API is provided completely free and open-source. 
+                    Your contributions directly fund server infrastructure, ongoing model optimization, 
+                    and future feature development, ensuring this tool remains accessible to everyone.
+                </p>
+            </div>
+
+            <div class="donate-card">
+                <div class="crypto-header">
+                    <div class="crypto-icon">
+                        <!-- Ethereum / EVM Logo -->
+                        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.925 23.96l-9.819-5.797L15.925 32l9.83-13.837-9.83 5.797zM16.075 0L6.255 16.32l9.82 5.807 9.815-5.807L16.075 0zm0 0v0z"/>
+                        </svg>
+                    </div>
+                    <div class="crypto-info">
+                        <h3>Ethereum / EVM-Compatible</h3>
+                        <span>ERC-20 Tokens Accepted</span>
+                    </div>
+                </div>
+
+                <div class="qr-section">
+                    <!-- Dynamic QR Code generated via public API -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xA5b16c1A8bF3B77272d161AD6fFe2427FfED27c3" alt="Donation QR Code">
+                    <div class="qr-label">Scan to Donate</div>
+                </div>
+
+                <div class="address-box">
+                    <span class="address-text" id="wallet-address">0xA5b16c1A8bF3B77272d161AD6fFe2427FfED27c3</span>
+                    <button class="copy-btn" id="copy-btn" onclick="copyAddress()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span id="copy-text">Copy Address</span>
+                    </button>
+                </div>
+
+                <p class="warning-text">
+                    <strong>Security Notice:</strong> Please verify the address carefully before sending. 
+                    Transactions on the blockchain are irreversible. Only send funds via the Ethereum (ERC-20) network or compatible EVM networks.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Kelvora Corporation. Licensed under the MIT License.</p>
+        <p style="margin-top: 8px;">
+            <a href="index.html">Home</a> &bull; 
+            <a href="api.html">API Documentation</a> &bull; 
+            <a href="https://github.com/kelvoracorporation/content-moderation-api">Source Code</a>
+        </p>
+    </footer>
+
+    <!-- Clipboard Script -->
+    <script>
+        function copyAddress() {
+            const address = document.getElementById('wallet-address').innerText;
+            const btn = document.getElementById('copy-btn');
+            const btnText = document.getElementById('copy-text');
+
+            navigator.clipboard.writeText(address).then(() => {
+                // Visual feedback
+                btn.classList.add('copied');
+                btnText.innerText = 'Copied!';
+                
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btnText.innerText = 'Copy Address';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy address. Please select and copy manually.');
+            });
+        }
+    </script>
+</body>
+</html>

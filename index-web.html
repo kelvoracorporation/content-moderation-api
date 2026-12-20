@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch NSFW Image Classifier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Batch NSFW Classifier</h1>
+    <p class="subtitle">Process multiple images at once • Download logs as TXT/JSON</p>
+
+    <!-- Settings Card -->
+    <div class="card settings">
+        <label for="threshold">NSFW Confidence Threshold:</label>
+        <div class="slider-container">
+            <input type="range" id="threshold" min="1" max="100" value="75">
+            <span class="threshold-val" id="threshold-val">75%</span>
+        </div>
+    </div>
+
+    <!-- Upload Card -->
+    <div class="card">
+        <div class="drop-zone" id="drop-zone">
+            <p><strong>Click to upload</strong> or drag & drop images</p>
+            <p class="hint">Select multiple files • JPG, PNG, WEBP</p>
+            <input type="file" id="file-input" accept="image/*" multiple>
+        </div>
+    </div>
+
+    <!-- Error Box -->
+    <div class="error-box" id="error-box">
+        <strong>⚠️ Error</strong>
+        <span id="error-message">Something went wrong.</span>
+    </div>
+
+    <!-- Loader -->
+    <div class="card loader" id="loader">
+        <div class="spinner"></div>
+        <p id="loader-text">Initializing...</p>
+        <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="queue-status" id="queue-status"></p>
+    </div>
+
+    <!-- Results Header -->
+    <div class="results-header" id="results-header" style="display:none;">
+        <h2>Results <span id="result-count">(0)</span></h2>
+        <div class="action-buttons">
+            <button class="btn btn-text" id="download-txt">📄 Download TXT</button>
+            <button class="btn btn-json" id="download-json">{ } Download JSON</button>
+            <button class="btn btn-clear" id="clear-results">🗑️ Clear</button>
+        </div>
+    </div>
+
+    <!-- Results List -->
+    <div class="results-list" id="results-list"></div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
