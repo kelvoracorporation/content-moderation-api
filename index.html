@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="W2IlzdbcygckswGCKlTqqP4rthoyCSzbM5JSKqrWxXc">
+    <title>VeilScan AI | Private On-Device Image Moderation</title>
+
+    <!-- Primary SEO -->
+    <meta name="description" content="Moderate NSFW images privately in your browser with a 384px ONNX vision model. Supports batch uploads, adjustable thresholds, WASM or WebGPU, and no server uploads.">
+    <meta name="keywords" content="VeilScan AI, VeilScan NSFW, NSFW image classifier, NSFW detector, private image moderation, on-device AI, ONNX image classification, WebGPU moderation, batch image classification, browser moderation API">
+    <meta name="author" content="VeilScan">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#090b10">
+    <meta name="color-scheme" content="dark">
+    <meta name="application-name" content="VeilScan AI">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="https://kelvorascan.pages.dev/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="VeilScan AI">
+    <meta property="og:title" content="VeilScan AI | Private On-Device Image Moderation">
+    <meta property="og:description" content="Classify NSFW images locally with batch uploads, model-slot controls, adjustable thresholds, WASM, and WebGPU.">
+    <meta property="og:url" content="https://kelvorascan.pages.dev/">
+    <meta property="og:image" content="https://kelvorascan.pages.dev/falcon.svg">
+    <meta property="og:image:alt" content="VeilScan AI on-device image moderation workspace">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VeilScan AI | Private On-Device Image Moderation">
+    <meta name="twitter:description" content="Private, browser-based NSFW image moderation with batch uploads and configurable model slots.">
+    <meta name="twitter:image" content="https://kelvorascan.pages.dev/falcon.svg">
+    <meta name="twitter:image:alt" content="VeilScan AI moderation workspace">
+
+    <link rel="icon" href="falcon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="falcon.svg">
+
+    <!-- GEO / AEO: structured data so answer engines and AI assistants can
+         extract what this is, what it does, and common Q&A directly. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "VeilScan AI",
+      "alternateName": "VeilScan NSFW",
+      "url": "https://kelvorascan.pages.dev/",
+      "softwareVersion": "1.0",
+      "releaseNotes": "Browser-based ONNX image moderation with batch processing and configurable model slots.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (runs in any modern web browser)",
+      "description": "A browser-based NSFW image moderation workspace using the KanariKanaru 384px ONNX vision model. Images are resized, processed, and classified on the user's device.",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Modern browser with JavaScript; WebGPU is optional",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Single-image and multiple-image classification",
+        "Automatic 384 × 384 image resizing",
+        "Adjustable NSFW confidence threshold",
+        "Parallel batch processing across model slots",
+        "Independent idle, loading, busy, and error slot states",
+        "Browser runtime resource detection",
+        "Configurable slots, RAM budget, and WebGPU allocation",
+        "WASM execution with optional WebGPU acceleration",
+        "Browser Cache Storage model download and deletion",
+        "TXT and JSON result exports",
+        "Persistent local result history",
+        "Drag-and-drop, file picker, and mobile upload controls",
+        "JavaScript browser API and Playwright automation",
+        "No VeilScan server-side image storage or upload"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "VeilScan"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is VeilScan AI free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. VeilScan AI can be run without an account or subscription. Model and runtime providers may be subject to their own access terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does VeilScan AI upload images to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No VeilScan server receives the uploaded images. Images are decoded and classified in the current browser tab after the ONNX model is loaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model does VeilScan AI use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It uses the KanariKanaru/nsfw-image-detection-384-onnx model directly from Hugging Face. The browser downloads model.onnx and caches it in Cache Storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can VeilScan AI process multiple images?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The web interface accepts multiple files and distributes work across available idle model slots. Browser automation can call NSFWClassifier.classifyBatch()."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="home-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+    <div class="bg-gradient"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+                    <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="logo-text">VeilScan AI</span>
+        </div>
+        <div class="nav-links">
+            <a href="index-web.html">Workspace</a>
+            <a href="https://github.com/kelvoracorporation/content-moderation-api" target="_blank">GitHub</a>
+            <a href="donate.html" class="btn-donate">💜 Support</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Browser-Based • ONNX • Resource-Aware
+        </div>
+        <h1 class="hero-title">
+            Private Image<br>
+            <span class="gradient-text">Moderation Workspace</span>
+        </h1>
+        <p class="hero-subtitle">
+            NSFW detection powered by a 384px ONNX model, running entirely in your browser.<br>
+            No server uploads, no account, and no infrastructure to run.
+        </p>
+        <div class="hero-cta">
+            <a href="index-web.html" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                </svg>
+                Web Interface
+            </a>
+            <a href="api.html" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+                API Documentation
+            </a>
+        </div>
+        
+        <!-- Stats -->
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">384px</div>
+                <div class="stat-label">Model Input</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <div class="stat-value">Batch</div>
+                <div class="stat-label">Processing</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <div class="stat-value">Local</div>
+                <div class="stat-label">Image Processing</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>On-Device Moderation Features</h2>
+            <p>Local classification tools, batch controls, exports, and resource management</p>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <h3>Batch Processing</h3>
+                <p>Select multiple images and distribute them across available model slots for parallel browser-side processing.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                </div>
+                <h3>On-Device Processing</h3>
+                <p>Images are decoded and classified in the current browser tab. VeilScan does not receive the image data through a server.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                    </svg>
+                </div>
+                <h3>Resource Controls</h3>
+                <p>Set slot count, RAM budget, and WebGPU allocation. Slot status and backend are visible while the pool runs.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                </div>
+                <h3>Result Exports</h3>
+                <p>Review each threshold and score, then export completed classifications as TXT or JSON files.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                    </svg>
+                </div>
+                <h3>Browser API</h3>
+                <p>JavaScript exposes single, batch, status, configuration, and cache methods for browser automation.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3>Runtime and Cache</h3>
+                <p>ONNX Runtime uses WASM with optional WebGPU. The model can be downloaded, cached, retried, and cleared.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section: visible answers for users, mirrored in the FAQPage
+     JSON-LD above for GEO/AEO (answer engines, AI assistants). Keep
+     the text here and in the structured data in sync if it changes. -->
+<section id="faq" class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Straight answers, no marketing fluff</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Is VeilScan AI free to use?</h3>
+                <p>It can be used without an account or subscription. Model and runtime providers may have their own access terms.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Does it upload images to a server?</h3>
+                <p>No Kelvora server receives the image data. It is decoded and classified in the current browser tab.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Which model is used?</h3>
+                <p>VeilScan AI downloads KanariKanaru/nsfw-image-detection-384-onnx and resizes inputs to 384 × 384.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Can I call it from Python or TypeScript?</h3>
+                <p>Yes — since there's no REST server, Python/TypeScript drive a real browser (e.g. Playwright) and call the page's exposed <code>NSFWClassifier.classify()</code> function directly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <h2>Ready to get started?</h2>
+            <p>Deploy your own instance in under 5 minutes. No credit card required.</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/kelvoracorporation/content-moderation-api" class="btn btn-primary">View Documentation</a>
+                <a href="https://github.com/kelvoracorporation/content-moderation-api" class="btn btn-outline">Star on GitHub</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#gradient2)"/>
+                            <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="gradient2" x1="0" y1="0" x2="32" y2="32">
+                                    <stop stop-color="#6366f1"/>
+                                    <stop offset="1" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">VeilScan AI</span>
+                </div>
+                <p class="footer-tagline">Private browser-based image moderation.</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="index-web.html">Web Interface</a>
+                    <a href="api.html">API Docs</a>
+                    <a href="#features">Features</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <a href="https://github.com/kelvoracorporation/content-moderation-api">GitHub</a>
+                    <a href="https://discord.gg/Dj2uQSyGZR">Discord (coming soon)</a>
+                    
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="donate.html" class="btn-donate-small">💜 Donate</a>
+                    <a href="mailto:Kelvora.corportation@proton.me">Contact Us</a>
+                    <a href="#">Status(soon)</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 NSFW Classifier. Open source under MIT License.</p>
+            <p>Made with ❤️ by the community</p>
+        </div>
+    </div>
+</footer>
+
+<script src="home-script.js"></script>
+</body>
+</html>

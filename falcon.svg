@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">VeilScan AI falcon</title>
+  <desc id="description">A streamlined falcon head and wing mark in violet and green.</desc>
+  <defs>
+    <linearGradient id="violet" x1="22" y1="18" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BFB4FF"/>
+      <stop offset="0.52" stop-color="#9A87FF"/>
+      <stop offset="1" stop-color="#7161D9"/>
+    </linearGradient>
+    <linearGradient id="green" x1="78" y1="74" x2="112" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E5BF"/>
+      <stop offset="1" stop-color="#43D7AD"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="#11141B"/>
+  <path d="M18 88C29 55 50 30 86 18C78 34 74 48 77 61C68 57 58 55 48 58C34 62 24 73 18 88Z" fill="url(#violet)"/>
+  <path d="M77 61C89 63 101 58 112 48C111 67 102 84 87 96C76 105 63 110 49 112C58 101 64 88 63 75C68 70 73 65 77 61Z" fill="#F4F6FB" fill-opacity=".96"/>
+  <path d="M77 61C93 68 102 79 107 93C96 89 84 88 73 92C67 94 62 98 57 104C61 90 66 77 77 61Z" fill="url(#green)"/>
+  <path d="M48 58C55 43 68 30 86 18C80 35 81 49 77 61C69 58 59 56 48 58Z" fill="#171B24"/>
+  <path d="M64 51C72 45 82 42 92 43C84 47 78 52 73 59C69 63 64 66 58 68C58 62 60 56 64 51Z" fill="#DAD5FF"/>
+  <circle cx="81" cy="51" r="3.5" fill="#090B10"/>
+  <path d="M91 43L112 48L92 57Z" fill="#BFB4FF"/>
+  <path d="M48 58C56 68 62 76 63 91C55 85 48 77 43 67C41 64 43 60 48 58Z" fill="#7A67DF"/>
+</svg>

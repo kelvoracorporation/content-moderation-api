@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeilScan AI — Image Moderation Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="container">
+    <nav class="app-nav" aria-label="Application navigation">
+        <a class="brand" href="index.html" aria-label="VeilScan AI home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Zm0 2.3L6.2 8.1l5.8 3.2 5.8-3.2L12 4.8Zm-5.8 5.2v5.7l4.8 2.7v-5.7l-4.8-2.7Zm7.6 7.7 4.8-2.7V10l-4.8 2.7v5.8Z"/></svg>
+            </span>
+            <span>VeilScan <strong>AI</strong></span>
+        </a>
+        <div class="nav-status"><span></span> Local workspace</div>
+    </nav>
+
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Kelvora moderation</p>
+            <h1>NSFW image classifier</h1>
+        </div>
+        <div class="privacy-badge"><span></span> On-device analysis</div>
+    </header>
+
+    <section class="card model-card" aria-live="polite">
+        <div class="model-summary">
+            <div class="model-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Zm0 2.2 5.2 2.9-5.2 2.9-5.2-2.9L12 5.2Zm-5.5 4.7 4.5 2.5v5.2l-4.5-2.5v-5.2Zm6.5 7.7v-5.2l4.5-2.5v5.2l-4.5 2.5Z"/></svg>
+            </div>
+            <div>
+                <strong id="model-title">NSFW Detection 384 · ONNX</strong>
+                <p id="model-status">Initializing local engine...</p>
+            </div>
+        </div>
+        <div class="model-actions">
+            <button class="model-btn" id="retry-model" type="button" hidden>Retry</button>
+            <button class="model-btn" id="clear-model" type="button">Delete model cache</button>
+        </div>
+        <div class="model-progress" id="model-progress" aria-hidden="true">
+            <div id="model-progress-fill"></div>
+        </div>
+    </section>
+
+    <section class="card resource-card">
+        <div class="resource-heading">
+            <div>
+                <p class="section-kicker">Resource pool</p>
+                <h2>Model slots</h2>
+            </div>
+            <button class="model-btn" id="reset-slots" type="button">Reset slots</button>
+        </div>
+        <div class="resource-controls">
+            <div class="resource-control">
+                <div class="control-label">
+                    <label for="slot-count">Slots</label>
+                    <output id="slot-count-value" for="slot-count">2</output>
+                </div>
+                <input type="range" id="slot-count" min="1" max="8" value="2" step="1">
+            </div>
+            <div class="resource-control">
+                <div class="control-label">
+                    <label for="ram-percent">RAM budget</label>
+                    <output id="ram-percent-value" for="ram-percent">25%</output>
+                </div>
+                <input type="range" id="ram-percent" min="5" max="100" value="25" step="5">
+            </div>
+            <div class="resource-control">
+                <div class="control-label">
+                    <label for="webgpu-percent">WebGPU allocation</label>
+                    <output id="webgpu-percent-value" for="webgpu-percent">0%</output>
+                </div>
+                <input type="range" id="webgpu-percent" min="0" max="100" value="0" step="10">
+            </div>
+        </div>
+        <div class="resource-meta" id="resource-meta">Detecting available browser resources...</div>
+        <div class="slot-grid" id="slot-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="card settings">
+        <div class="settings-heading">
+            <label for="threshold">NSFW confidence threshold</label>
+            <output class="threshold-val" id="threshold-val" for="threshold">75%</output>
+        </div>
+        <div class="slider-container">
+            <input type="range" id="threshold" min="1" max="100" value="75">
+        </div>
+        <p class="setting-help">Higher values reduce false positives and require stronger confidence.</p>
+    </section>
+
+    <section class="card upload-card">
+        <div class="drop-zone" id="drop-zone">
+            <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+            </div>
+            <p><strong>Choose images</strong> or drag &amp; drop</p>
+            <p class="hint">JPG, PNG or WEBP · Multiple files supported</p>
+            <input type="file" id="file-input" accept="image/*" multiple>
+        </div>
+    </section>
+
+    <!-- Error Box -->
+    <div class="error-box" id="error-box">
+        <strong>⚠️ Error</strong>
+        <span id="error-message">Something went wrong.</span>
+    </div>
+
+    <!-- Loader -->
+    <div class="card loader" id="loader">
+        <div class="spinner"></div>
+        <p id="loader-text">Initializing...</p>
+        <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="queue-status" id="queue-status"></p>
+    </div>
+
+    <!-- Results Header -->
+    <div class="results-header" id="results-header" style="display:none;">
+        <h2>Results <span id="result-count">(0)</span></h2>
+        <div class="action-buttons">
+            <button class="btn btn-text" id="download-txt">📄 Download TXT</button>
+            <button class="btn btn-json" id="download-json">{ } Download JSON</button>
+            <button class="btn btn-clear" id="clear-results">🗑️ Clear</button>
+        </div>
+    </div>
+
+    <!-- Results List -->
+    <div class="results-list" id="results-list"></div>
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
